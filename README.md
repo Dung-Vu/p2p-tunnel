@@ -1,84 +1,133 @@
-# P2P Tunnel — NAT Hole Punching
+# Remote Access Tunnel
 
-🔗 Kết nối trực tiếp 2 máy tính qua internet, KHÔNG cần VPS!
+🔒 Điều khiển máy từ xa qua WebSocket — tương thích Cloudflare Tunnel.
 
-## Cách hoạt động
+## Tính năng
+
+- ✅ **Remote Shell** — chạy lệnh từ xa, nhận output real-time
+- ✅ **File Transfer** — upload/download file
+- ✅ **File Manager** — list, tạo, xoá file/thư mục
+- ✅ **System Info** — CPU, RAM, Disk, OS
+- ✅ **Bảo mật** — HMAC-SHA256 challenge-response auth
+- ✅ **Rate Limiting** — chặn brute force (5 lần sai → ban 10 phút)
+- ✅ **Cloudflare Tunnel** — hoạt động qua WSS, không cần mở port
+
+## Kiến trúc
 
 ```
-Máy A ───UDP───┐         ┌───UDP─── Máy B
-                ▼         ▼
-            [Relay Server]
-                │         │
-                ▼         ▼
-         Trao đổi IP:Port
-                │         │
-                ▼         ▼
-Máy A ◄════════ P2P trực tiếp ════════► Máy B
+Remote Machine                              Your Machine
+     │                                           │
+     │  wss://mobile.bonstu.site                 │
+     └──► Cloudflare Tunnel ──────────────►  tunnel_server.py (:9000)
+              (TLS encrypted)                     │
+                                                  ├── Remote Shell
+                                                  ├── File Transfer
+                                                  └── System Info
 ```
-
-1. **Relay Server** chạy trên máy có IP public (hoặc port forward)
-2. Cả 2 máy đăng ký với Relay
-3. Relay gửi IP:Port của nhau
-4. 2 máy tự punch NAT và kết nối P2P
 
 ## Cài đặt
 
 ```bash
-pip install pystun3
+pip install -r requirements.txt
 ```
 
 ## Sử dụng
 
-### 1. Chạy Relay Server (máy có IP public)
+### 1. Chạy Server (máy cần điều khiển)
 
 ```bash
-python relay_server.py --port 9000
+python tunnel_server.py --port 9000 --secret "your_secret_key_here"
 ```
 
-### 2. Chạy Client trên máy A
+Tuỳ chọn:
+- `--bind 0.0.0.0` — bind address (default: 0.0.0.0)
+- `--log server.log` — ghi log ra file
 
+### 2. Chạy Client (máy remote)
+
+**Local (test):**
 ```bash
-python peer_client.py --relay YOUR_PUBLIC_IP:9000 --name "MayA"
+python tunnel_client.py --url ws://localhost:9000 --secret "your_secret_key_here"
 ```
 
-### 3. Chạy Client trên máy B
-
+**Qua Cloudflare Tunnel:**
 ```bash
-python peer_client.py --relay YOUR_PUBLIC_IP:9000 --name "MayB"
+python tunnel_client.py --url wss://mobile.bonstu.site --secret "your_secret_key_here"
 ```
 
-### 4. Kết nối và truyền file
+### 3. Commands
 
+| Command | Mô tả |
+|---------|--------|
+| `!<cmd>` hoặc `shell <cmd>` | Chạy lệnh trên remote |
+| `ls [path]` | List thư mục |
+| `cd <path>` | Đổi thư mục |
+| `download <remote> [local]` | Tải file về |
+| `upload <local> <remote>` | Upload file lên |
+| `rm <path>` | Xoá file/thư mục |
+| `mkdir <path>` | Tạo thư mục |
+| `sysinfo` | Thông tin hệ thống |
+| `ping` | Đo latency |
+| `help` | Xem help |
+| `exit` | Thoát |
+
+> **Tip:** Gõ bất kỳ lệnh nào không phải command ở trên → tự động chạy như shell command.
+
+## Setup Cloudflare Tunnel
+
+### Bước 1: Cài cloudflared
+- Download: https://github.com/cloudflare/cloudflared/releases
+- Tải `cloudflared-windows-amd64.exe` → đổi tên thành `cloudflared.exe`
+- Thêm vào PATH
+
+### Bước 2: Login
 ```bash
-> list                    # Xem peers online
-> connect <peer_id>       # Kết nối tới peer
-> send C:\path\to\file    # Gửi file
-> msg Hello!              # Gửi tin nhắn
-> status                  # Xem trạng thái
-> quit                    # Thoát
+cloudflared tunnel login
 ```
 
-## Yêu cầu NAT Type
-
-| Máy A | Máy B | Thành công? |
-|-------|-------|-------------|
-| Full Cone | Full Cone | ✅ 99% |
-| Full Cone | Restricted | ✅ 90% |
-| Full Cone | Symmetric | ⚠️ 30% |
-| Symmetric | Symmetric | ❌ <10% |
-
-## Kiểm tra NAT Type
-
-```python
-python -c "import stun; print(stun.get_ip_info())"
+### Bước 3: Tạo tunnel
+```bash
+cloudflared tunnel create bonario-tunnel
 ```
+
+### Bước 4: Route DNS
+```bash
+cloudflared tunnel route dns bonario-tunnel mobile.bonstu.site
+```
+
+### Bước 5: Config
+File: `~/.cloudflared/config.yml`
+```yaml
+tunnel: TUNNEL_ID_HERE
+credentials-file: C:\Users\YOURNAME\.cloudflared\TUNNEL_ID.json
+
+ingress:
+  - hostname: mobile.bonstu.site
+    service: http://localhost:9000
+  - service: http_status:404
+```
+
+### Bước 6: Chạy tunnel
+```bash
+cloudflared tunnel run bonario-tunnel
+```
+
+## Bảo mật
+
+| Biện pháp | Chi tiết |
+|-----------|----------|
+| Authentication | HMAC-SHA256 challenge-response |
+| Rate Limiting | 5 lần sai → ban IP 10 phút |
+| Session Token | Hết hạn sau 24 giờ |
+| Transport | WSS (TLS 1.3) qua Cloudflare |
+| Audit Log | Log mọi connection + command |
 
 ## File Structure
 
 ```
 p2p-tunnel/
-├── relay_server.py    # Chạy trên VPS/máy có IP public
-├── peer_client.py     # Chạy trên mỗi máy
+├── tunnel_server.py    # Server — chạy trên máy cần điều khiển
+├── tunnel_client.py    # Client — chạy từ máy remote
 ├── requirements.txt
 └── README.md
 ```
