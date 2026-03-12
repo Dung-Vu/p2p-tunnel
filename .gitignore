@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Logs
+*.log
+server.log
+tunnel_server.log
+
+# Secrets & config (contains secret key!)
+config.yaml
+
+# Windows Task Scheduler export
+tunnel_task.xml
+
+# Node / Next.js
+web/node_modules/
+web/.next/
+web/out/
+
+# IDE
+.vscode/
+.idea/

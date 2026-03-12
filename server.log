@@ -1,2 +1,9 @@
 [2026-03-12 00:28:57] [INFO] 🚀 Tunnel Server on 0.0.0.0:9000
 [2026-03-12 00:28:57] [INFO] 🔒 Auth: HMAC-SHA256 challenge-response
+[2026-03-12 00:52:56] [INFO] 📡 Connection from 127.0.0.1
+[2026-03-12 00:52:56] [INFO] ✅ Auth OK — 127.0.0.1
+[2026-03-12 00:52:56] [INFO] ⚡ [127.0.0.1] sysinfo 
+[2026-03-12 00:54:56] [INFO] ⚡ [127.0.0.1] sysinfo 
+[2026-03-12 00:55:17] [INFO] ⚡ [127.0.0.1] shell start chrome https://google.com
+[2026-03-12 00:56:30] [INFO] ⚡ [127.0.0.1] ping 
+[2026-03-12 00:56:50] [INFO] ⚡ [127.0.0.1] ping 

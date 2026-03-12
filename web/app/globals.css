@@ -1,0 +1,255 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+@import "@xterm/xterm/css/xterm.css";
+
+:root {
+  /* Cyberpunk palette */
+  --bg-deep: #080c14;
+  --bg-primary: #0a0e17;
+  --bg-card: #0f1520;
+  --bg-elevated: #141c2b;
+  --bg-input: #0c1018;
+
+  --border-dim: #1a2535;
+  --border-base: #1e2d42;
+  --border-glow: #2a3f5f;
+
+  /* Neon colors */
+  --neon-cyan: #00e5ff;
+  --neon-green: #39ff14;
+  --neon-yellow: #ffd600;
+  --neon-pink: #ff2daa;
+  --neon-orange: #ff9100;
+  --neon-purple: #bf5af2;
+
+  /* Text */
+  --text-primary: #e0e8f0;
+  --text-secondary: #5a7089;
+  --text-dim: #3a4f68;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-base);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-glow);
+}
+
+/* xterm */
+.xterm {
+  height: 100% !important;
+}
+
+.xterm-viewport {
+  overflow-y: auto !important;
+}
+
+/* ──── Cyberpunk Utilities ──── */
+
+.cyber-heading {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.cyber-label {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.65rem;
+}
+
+.cyber-card {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-base);
+  border-radius: 4px;
+}
+
+.cyber-card-solid {
+  background: var(--bg-card);
+  border: 1px solid var(--border-base);
+  border-radius: 4px;
+}
+
+.glow-cyan {
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.15), inset 0 0 12px rgba(0, 229, 255, 0.03);
+  border-color: rgba(0, 229, 255, 0.35);
+}
+
+.glow-green {
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.15), inset 0 0 12px rgba(57, 255, 20, 0.03);
+  border-color: rgba(57, 255, 20, 0.35);
+}
+
+.glow-pink {
+  box-shadow: 0 0 12px rgba(255, 45, 170, 0.15), inset 0 0 12px rgba(255, 45, 170, 0.03);
+  border-color: rgba(255, 45, 170, 0.35);
+}
+
+.glow-yellow {
+  box-shadow: 0 0 12px rgba(255, 214, 0, 0.15), inset 0 0 12px rgba(255, 214, 0, 0.03);
+  border-color: rgba(255, 214, 0, 0.35);
+}
+
+.glow-orange {
+  box-shadow: 0 0 12px rgba(255, 145, 0, 0.15), inset 0 0 12px rgba(255, 145, 0, 0.03);
+  border-color: rgba(255, 145, 0, 0.35);
+}
+
+/* Neon text glow */
+.text-glow-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+}
+
+.text-glow-green {
+  color: var(--neon-green);
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
+}
+
+.text-glow-pink {
+  color: var(--neon-pink);
+  text-shadow: 0 0 8px rgba(255, 45, 170, 0.4);
+}
+
+.text-glow-yellow {
+  color: var(--neon-yellow);
+  text-shadow: 0 0 8px rgba(255, 214, 0, 0.4);
+}
+
+/* Neon button */
+.cyber-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: 1px solid;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.cyber-btn-cyan {
+  background: rgba(0, 229, 255, 0.12);
+  border-color: rgba(0, 229, 255, 0.4);
+  color: var(--neon-cyan);
+}
+.cyber-btn-cyan:hover {
+  background: rgba(0, 229, 255, 0.22);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
+}
+
+.cyber-btn-green {
+  background: rgba(57, 255, 20, 0.12);
+  border-color: rgba(57, 255, 20, 0.4);
+  color: var(--neon-green);
+}
+.cyber-btn-green:hover {
+  background: rgba(57, 255, 20, 0.22);
+  box-shadow: 0 0 16px rgba(57, 255, 20, 0.25);
+}
+
+.cyber-btn-pink {
+  background: rgba(255, 45, 170, 0.12);
+  border-color: rgba(255, 45, 170, 0.4);
+  color: var(--neon-pink);
+}
+.cyber-btn-pink:hover {
+  background: rgba(255, 45, 170, 0.22);
+  box-shadow: 0 0 16px rgba(255, 45, 170, 0.25);
+}
+
+.cyber-btn-yellow {
+  background: rgba(255, 214, 0, 0.12);
+  border-color: rgba(255, 214, 0, 0.4);
+  color: var(--neon-yellow);
+}
+.cyber-btn-yellow:hover {
+  background: rgba(255, 214, 0, 0.22);
+  box-shadow: 0 0 16px rgba(255, 214, 0, 0.25);
+}
+
+/* Neon progress bar */
+.cyber-progress {
+  height: 6px;
+  background: var(--bg-elevated);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cyber-progress-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+/* Scan line animation */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Input styling */
+.cyber-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-base);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  padding: 0.6rem 0.8rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cyber-input:focus {
+  border-color: rgba(0, 229, 255, 0.5);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.15);
+}
+
+.cyber-input::placeholder {
+  color: var(--text-dim);
+  font-style: italic;
+}
